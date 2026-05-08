@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIBOG – Salon za masažu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:  #266A60;
+      --green-dark: #1a4a42;
+      --gold:   #C8B272;
+      --gold-dark: #a8935a;
+      --cream:  #FFF8E3;
+      --beige:  #EDE4CC;
+      --beige-dark: #ddd0b0;
+      --white:  #FFFFFF;
+      --text:   #1a1a1a;
+      --font:   'Montserrat', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--white); }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ─── HEADER / NAV ─── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green);
+      width: 100%;
+    }
+    .header-inner {
+      max-width: 1512px;
+      margin: 0 auto;
+      padding: 0 48px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    /* Brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .brand-texts { display: flex; align-items: baseline; gap: 14px; }
+    .brand-name {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    /* Navigation — the MISSING part added */
+    .main-nav {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+    }
+    .main-nav a {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .main-nav a:hover { color: var(--white); }
+
+    /* Location */
+    .header-location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+    .header-location svg { width: 26px; height: 26px; flex-shrink: 0; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--white);
+      padding: 60px 48px 56px;
+      max-width: 1512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px 1fr 200px;
+      align-items: start;
+      gap: 0;
+      min-height: 560px;
+    }
+    .hero-logo-img {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+      align-self: center;
+    }
+    .hero-content {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .hero-tagline {
+      font-size: 2.1rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1.3;
+      max-width: 680px;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--gold);
+      line-height: 1.6;
+      max-width: 640px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      margin-top: 4px;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: var(--gold);
+      padding: 16px 38px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--green-dark); }
+    .hero-secondary {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-promo-title {
+      font-size: 2rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .hero-promo-text {
+      font-size: 1rem;
+      color: var(--gold);
+      text-align: center;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+      max-width: 660px;
+    }
+    .hero-map {
+      align-self: center;
+      justify-self: end;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--green);
+    }
+    .hero-map img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─── SECTION DIVIDER ─── */
+    .section-divider {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.4;
+    }
+
+    /* ─── SERVICES OVERVIEW ─── */
+    .services-overview {
+      max-width: 1512px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--beige);
+    }
+    .service-card {
+      padding: 56px 60px;
+      border: 1px solid var(--beige);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.04em;
+    }
+    .service-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .service-card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .service-card-img-tall {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .service-duo-list {
+      font-size: 0.95rem;
+      line-height: 2;
+      color: var(--text);
+    }
+    .therapist-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .therapist-link {
+      font-size: 1.05rem;
+      color: var(--gold-dark);
+      font-weight: 500;
+      border-bottom: 1px solid var(--beige-dark);
+      padding-bottom: 6px;
+      display: inline-block;
+    }
+    .therapist-link:hover { color: var(--green); }
+    .btn-link {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gold-dark);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .btn-link:hover { color: var(--green); border-color: var(--green); }
+    .btn-small {
+      display: inline-block;
+      width: fit-content;
+      background: var(--green);
+      color: var(--gold);
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      transition: background 0.2s;
+    }
+    .btn-small:hover { background: var(--green-dark); }
+
+    /* ─── USLUGE (PRICE LIST) ─── */
+    #usluge {
+      background: var(--white);
+      padding: 72px 48px;
+      max-width: 1512px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--green);
+      text-align: center;
+      margin-bottom: 56px;
+      letter-spacing: 0.04em;
+    }
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .price-block {
+      border: 1px solid var(--beige-dark);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .price-block-header {
+      background: var(--beige);
+      padding: 16px 24px;
+      text-align: center;
+    }
+    .price-block-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.1em;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      border-top: 1px solid var(--beige);
+      font-size: 0.9rem;
+    }
+    .price-row:hover { background: #fafaf7; }
+    .price-row .duration { color: var(--text); font-weight: 500; }
+    .price-row .price    { color: var(--green); font-weight: 600; }
+    .price-row .note     { color: #888; font-size: 0.82rem; }
+    .price-row a         { color: var(--green); font-weight: 600; }
+    .price-cta {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    /* Massage category pills (page 3) */
+    .massage-categories {
+      max-width: 900px;
+      margin: 64px auto;
+      padding: 0 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .category-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 40px;
+      border-radius: 999px;
+      background: var(--beige);
+      text-align: center;
+      transition: transform 0.15s;
+      cursor: pointer;
+    }
+    .category-pill:hover { transform: scale(1.01); }
+    .category-pill.teal { background: var(--green); color: var(--white); }
+    .category-pill h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .category-pill .pill-cta {
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-decoration: underline;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+
+    /* ─── IMAGE STRIP ─── */
+    .image-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      width: 100%;
+      max-width: 1512px;
+      margin: 0 auto;
+    }
+    .image-strip img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    /* ─── MASAŽA LICA ─── */
+    #masaza-lica {
+      max-width: 1512px;
+      margin: 0 auto;
+      padding: 72px 80px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 80px;
+      align-items: start;
+    }
+    .facial-content h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+    }
+    .facial-content p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .facial-price-table {
+      margin: 24px 0;
+      border: 1px solid var(--beige-dark);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .facial-price-table .table-header {
+      background: var(--beige);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--green);
+      letter-spacing: 0.06em;
+    }
+    .facial-price-table .table-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 14px 20px;
+      border-top: 1px solid var(--beige);
+      font-size: 0.9rem;
+    }
+    .facial-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    /* ─── SPA TRETMANI ─── */
+    #spa {
+      position: relative;
+      min-height: 640px;
+      overflow: hidden;
+    }
+    .spa-bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      filter: brightness(0.55);
+    }
+    .spa-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1512px;
+      margin: 0 auto;
+      padding: 72px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .spa-title-block h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+    .spa-title-block p {
+      font-size: 0.95rem;
+      color: var(--white);
+      line-height: 1.8;
+    }
+    .spa-therapists {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .therapist-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(200,178,114,0.4);
+      border-radius: 8px;
+      padding: 20px 28px;
+      backdrop-filter: blur(4px);
+    }
+    .therapist-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .therapist-card p { font-size: 0.85rem; color: var(--white); line-height: 1.6; }
+    .therapist-card a {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      letter-spacing: 0.06em;
+    }
+    .spa-prices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .spa-price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(200,178,114,0.3);
+      font-size: 0.9rem;
+      color: var(--white);
+    }
+    .spa-price-row .p-name { color: var(--gold); }
+
+    /* ─── POKLON VAUČER ─── */
+    #vaucer {
+      background: var(--cream);
+      padding: 72px 80px;
+    }
+    .voucher-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .voucher-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--green);
+      text-align: center;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+    .voucher-sub {
+      font-size: 1rem;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.7;
+      max-width: 720px;
+      margin: 0 auto 40px;
+    }
+    .voucher-sub strong { color: var(--green); }
+    .voucher-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .voucher-card-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+    .voucher-btns {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+    .voucher-how h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+    .voucher-how ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .voucher-how ul li {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      padding-left: 20px;
+      position: relative;
+    }
+    .voucher-how ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    /* ─── KORPORATIVNE ─── */
+    #korporativne {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+    }
+    .corp-bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      filter: brightness(0.45);
+    }
+    .corp-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 80px;
+    }
+    .corp-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+    .corp-text {
+      font-size: 1rem;
+      color: var(--white);
+      line-height: 1.8;
+      max-width: 600px;
+      margin-bottom: 16px;
+    }
+    .corp-offer {
+      margin-top: 40px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(200,178,114,0.5);
+      border-radius: 8px;
+      padding: 32px 40px;
+      max-width: 600px;
+      backdrop-filter: blur(4px);
+    }
+    .corp-offer h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+    .corp-offer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .corp-offer ul li {
+      font-size: 0.9rem;
+      color: var(--white);
+      line-height: 1.6;
+      padding-left: 18px;
+      position: relative;
+    }
+    .corp-offer ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    /* ─── O NAMA / KO JE STRIBOG ─── */
+    #o-nama {
+      background: var(--cream);
+      padding: 80px 80px;
+    }
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-stribog {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 64px;
+      align-items: start;
+      margin-bottom: 80px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--beige-dark);
+    }
+    .about-stribog-img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    }
+    .about-stribog-text h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+    .about-stribog-text p {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .about-stribog-text p strong { font-weight: 700; }
+    .about-stribog-text .highlight {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 12px;
+    }
+    .o-nama-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    .o-nama-section p {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--text);
+      max-width: 900px;
+    }
+
+    /* ─── KONTAKT ─── */
+    #kontakt {
+      background: var(--green);
+      padding: 80px 80px;
+    }
+    .kontakt-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 80px;
+      align-items: center;
+    }
+    .kontakt-left h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+    .kontakt-brand-sub {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      margin-bottom: 40px;
+    }
+    .kontakt-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .kontakt-info-row {
+      font-size: 0.95rem;
+      color: var(--white);
+      line-height: 1.5;
+    }
+    .kontakt-info-row a { color: var(--gold); text-decoration: none; }
+    .kontakt-info-row a:hover { text-decoration: underline; }
+    .kontakt-hours { margin-top: 4px; }
+    .kontakt-hours-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .kontakt-hours-row {
+      font-size: 0.9rem;
+      color: var(--white);
+      line-height: 1.8;
+    }
+    .social-icons {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+      align-items: center;
+    }
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .social-icons img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      transition: opacity 0.2s;
+    }
+    .social-icons img:hover { opacity: 0.75; }
+    .kontakt-photo {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--green-dark);
+      padding: 24px 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+    footer a, footer span {
+      font-size: 0.8rem;
+      color: rgba(200,178,114,0.7);
+      letter-spacing: 0.06em;
+    }
+    footer a:hover { color: var(--gold); }
+    footer .sep { color: rgba(200,178,114,0.4); }
+
+    /* ─── UTILITY ─── */
+    .full-width-section {
+      max-width: 1512px;
+      margin: 0 auto;
+    }
+
+    /* ─── RESPONSIVE (basic) ─── */
+    @media (max-width: 960px) {
+      .header-inner { padding: 0 24px; gap: 16px; }
+      .main-nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 40px 24px; }
+      .hero-logo-img { display: none; }
+      .hero-map { display: none; }
+      .services-overview { grid-template-columns: 1fr; }
+      .price-grid { grid-template-columns: 1fr; }
+      #masaza-lica { grid-template-columns: 1fr; padding: 48px 24px; }
+      .spa-inner { grid-template-columns: 1fr; padding: 48px 24px; }
+      #vaucer { padding: 48px 24px; }
+      .voucher-cards { grid-template-columns: 1fr; }
+      #korporativne .corp-inner { padding: 48px 24px; }
+      #o-nama { padding: 48px 24px; }
+      .about-stribog { grid-template-columns: 1fr; gap: 32px; }
+      #kontakt { padding: 48px 24px; }
+      .kontakt-inner { grid-template-columns: 1fr; }
+      .kontakt-photo { display: none; }
+      footer { padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     HEADER / NAV
+═══════════════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <a href="#home" class="brand">
+      <div class="brand-texts">
+        <span class="brand-name">STRIBOG</span>
+        <span class="brand-sub">SALON ZA MASAŽU</span>
+      </div>
+    </a>
+
+    <!-- NAV BAR — added as missing from Canva design -->
+    <nav class="main-nav">
+      <a href="#masaze">MASAŽE</a>
+      <a href="#usluge">USLUGE</a>
+      <a href="#spa">SPA TRETMANI</a>
+      <a href="#masaza-lica">MASAŽA LICA</a>
+      <a href="#vaucer">POKLON VAUČER</a>
+      <a href="#o-nama">O NAMA</a>
+      <a href="#kontakt">KONTAKT</a>
+    </nav>
+
+    <div class="header-location">
+      <!-- Globe icon -->
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="9.5" stroke="#C8B272" stroke-width="1.5"/>
+        <ellipse cx="12" cy="12" rx="3.5" ry="9.5" stroke="#C8B272" stroke-width="1.5"/>
+        <path d="M2.5 12h19M4 7.5h16M4 16.5h16" stroke="#C8B272" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span>Zemun / Novi Beograd</span>
+    </div>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section id="home" class="hero">
+  <img src="assets/images/logo-stribog.png" alt="Stribog logo" class="hero-logo-img">
+
+  <div class="hero-content">
+    <h1 class="hero-tagline">Mesto gde se dodir pretvara u terapiju.</h1>
+    <p class="hero-sub">
+      Salon posvećen relaksaciji, regeneraciji i oslobađanju od napetosti<br>
+      koje savremeni način života ostavlja na telu i umu.
+    </p>
+    <div class="hero-buttons">
+      <a href="tel:+381605430019" class="btn-primary">ZAKAŽI MASAŽU</a>
+      <a href="#usluge" class="btn-primary">USLUGE</a>
+    </div>
+
+    <div class="hero-secondary">
+      <h2 class="hero-promo-title">Profesionalne masaže<br>Novi Beograd</h2>
+      <p class="hero-promo-text">
+        Do sada nam je poverenje ukazalo preko 5000 zadovoljnih klijenata,<br>
+        a preporuke su postale naš najjači potpis.<br>
+        Verujemo da kvalitetan dodir leči, balansira i vraća telo u prirodno stanje ravnoteže.
+      </p>
+    </div>
+  </div>
+
+  <div class="hero-map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.5!2d20.4158!3d44.8176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475a7ab1d62c08a9%3A0x7c5e1e2e2e2e2e2e!2sSpanskih%20boraca%2022%2C%20Novi%20Beograd!5e0!3m2!1ssr!2srs!4v1683000000000!5m2!1ssr!2srs"
+      title="Stribog lokacija"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      style="border:0; width:100%; height:100%;"
+      allowfullscreen="">
+    </iframe>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES OVERVIEW
+═══════════════════════════════════════════════ -->
+<section id="masaze" class="services-overview">
+  <!-- MASAŽE -->
+  <div class="service-card">
+    <h3>MASAŽE</h3>
+    <img src="assets/images/couple-massage.jpg" alt="Masaže" class="service-card-img">
+    <p>
+      Veliki izbor profesionalnih masaža – relaks, terapeutske i sportske,
+      kao i programi za smanjenje celulita.
+      Izaberite masažu i pronađite tretman koji najbolje odgovara vašim potrebama.
+    </p>
+    <a href="#usluge" class="btn-small">Izaberi masažu</a>
+  </div>
+
+  <!-- DUO MASAŽE -->
+  <div class="service-card">
+    <h3>DUO MASAŽE</h3>
+    <img src="assets/images/women-bathrobes.jpg" alt="Duo masaže" class="service-card-img">
+    <p>
+      Duo masaže namenjene su klijentima koji žele istovremeni tretman u dvoje.
+      Tretmani se izvode istovremeno u prijatnom ambijentu i dostupni su u trajanju od:
+    </p>
+    <div class="service-duo-list">
+      1. 30 min. – 5 200 rsd<br>
+      2. 45 min. – 6 000 rsd<br>
+      3. 60 min. – 6 800 rsd<br>
+      4. 75 min. – 7 600 rsd
+    </div>
+    <a href="tel:+381605430019" class="btn-small">Zakaži masažu</a>
+  </div>
+
+  <!-- TRETMANI TELA -->
+  <div class="service-card">
+    <h3>TRETMANI TELA</h3>
+    <img src="assets/images/therapist-head.jpg" alt="Tretmani tela" class="service-card-img">
+    <p>
+      Spa Day tretmani MILICA, DRAGICA i SLAVICA osmišljeni su kao relaksacioni
+      programi za duboko opuštanje tela i uma. Izaberite Spa Day tretman i pogledajte detalje usluge.
+    </p>
+    <div class="therapist-links">
+      <a href="#spa" class="therapist-link">Milica</a>
+      <a href="#spa" class="therapist-link">Dragica</a>
+      <a href="#spa" class="therapist-link">Slavica</a>
+    </div>
+  </div>
+
+  <!-- KORPORATIVNE MASAŽE -->
+  <div class="service-card">
+    <h3>KORPORATIVNE MASAŽE</h3>
+    <img src="assets/images/person-massage.jpg" alt="Korporativne masaže" class="service-card-img">
+    <p>
+      Korporativne masaže predstavljaju profesionalno rešenje za unapređenje dobrobiti
+      zaposlenih i radne efikasnosti. Tretmani su prilagođeni poslovnom okruženju i
+      organizuju se u skladu sa potrebama kompanije.
+    </p>
+    <a href="#korporativne" class="btn-link">>>> Detaljnije</a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<!-- ═══════════════════════════════════════════════
+     MASSAGE CATEGORY PILLS
+═══════════════════════════════════════════════ -->
+<div class="massage-categories" id="kategorije">
+  <a href="#usluge" class="category-pill">
+    <h3>RELAX MASAŽA</h3>
+    <span class="pill-cta">POGLEDAJ PROGRAM MASAŽE &gt;&gt;&gt;</span>
+  </a>
+  <a href="#usluge" class="category-pill">
+    <h3>TERAPEUTSKA MASAŽA</h3>
+    <span class="pill-cta">POGLEDAJ PROGRAM MASAŽE &gt;&gt;&gt;</span>
+  </a>
+  <a href="#usluge" class="category-pill">
+    <h3>SPORTSKA MASAŽA</h3>
+    <span class="pill-cta">POGLEDAJ PROGRAM MASAŽE &gt;&gt;&gt;</span>
+  </a>
+  <a href="#usluge" class="category-pill teal">
+    <h3>LIMFNA DRENAŽA</h3>
+    <span class="pill-cta">POGLEDAJ PROGRAM MASAŽE &gt;&gt;&gt;</span>
+  </a>
+  <a href="#usluge" class="category-pill">
+    <h3>ANTICELULIT MASAŽA</h3>
+    <span class="pill-cta">POGLEDAJ PROGRAM MASAŽE &gt;&gt;&gt;</span>
+  </a>
+  <a href="#usluge" class="category-pill">
+    <h3>MADEROTERAPIJA</h3>
+    <span class="pill-cta">POGLEDAJ PROGRAM MASAŽE &gt;&gt;&gt;</span>
+  </a>
+</div>
+
+<div class="section-divider"></div>
+
+
+<!-- ═══════════════════════════════════════════════
+     USLUGE – FULL PRICE LIST
+═══════════════════════════════════════════════ -->
+<section id="usluge">
+  <h2 class="section-title">USLUGE</h2>
+
+  <div class="price-grid">
+
+    <!-- RELAX MASAŽA -->
+    <div class="price-block">
+      <div class="price-block-header"><h3>RELAX MASAŽA</h3></div>
+      <div class="price-row"><span class="duration">45 min.</span><span class="note">(Zadnja strana nogu + leđa)</span><span class="price">3 000 rsd</span></div>
+      <div class="price-row"><span class="duration">60 min.</span><span class="note">(Celo telo)</span><a href="#masaze">3 400 rsd &gt;&gt;&gt;</a></div>
+      <div class="price-row"><span class="duration">75 min.</span><span class="note">(Celo telo + lice)</span><span class="price">3 800 rsd</span></div>
+    </div>
+
+    <!-- TERAPEUTSKA MASAŽA -->
+    <div class="price-block">
+      <div class="price-block-header"><h3>TERAPEUTSKA MASAŽA</h3></div>
+      <div class="price-row"><span class="duration">30 min.</span><span class="note">(Parcijalna)</span><a href="#masaze">2 800 rsd &gt;&gt;&gt;</a></div>
+      <div class="price-row"><span class="duration">45 min.</span><span class="note">(Zadnja strana nogu + leđa)</span><span class="price">3 400 rsd</span></div>
+      <div class="price-row"><span class="duration">60 min.</span><span class="note">(Celo telo)</span><span class="price">3 800 rsd</span></div>
+      <div class="price-row"><span class="duration">75 min.</span><span class="note">(Celo telo + Lice)</span><span class="price">4 200 rsd</span></div>
+    </div>
+
+    <!-- SPORTSKA MASAŽA -->
+    <div class="price-block">
+      <div class="price-block-header"><h3>SPORTSKA MASAŽA</h3></div>
+      <div class="price-row"><span class="duration">30 min.</span><span class="note">(Noge)</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">45 min.</span><span class="note">(Stomak + Noge)</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">50 min.</span><span class="note">(Stomak + Noge + Ruke)</span><span class="price">–</span></div>
+    </div>
+
+    <!-- LIMFNA DRENAŽA -->
+    <div class="price-block">
+      <div class="price-block-header"><h3>LIMFNA DRENAŽA</h3></div>
+      <div class="price-row"><span class="duration">30 min.</span><span class="note">(Noge)</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">45 min.</span><span class="note">(Stomak + Noge)</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">50 min.</span><span class="note">(Stomak + Noge + Ruke)</span><span class="price">–</span></div>
+    </div>
+
+    <!-- ANTICELULIT MASAŽA -->
+    <div class="price-block">
+      <div class="price-block-header"><h3>ANTICELULIT MASAŽA</h3></div>
+      <div class="price-row"><span class="duration">30 min.</span><span class="note">(Noge)</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">45 min.</span><span class="note">(Stomak + Noge)</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">50 min.</span><span class="note">(Stomak + Noge + Ruke)</span><span class="price">–</span></div>
+    </div>
+
+    <!-- MADEROTERAPIJA -->
+    <div class="price-block">
+      <div class="price-block-header"><h3>MADEROTERAPIJA</h3></div>
+      <div class="price-row"><span class="duration">60 min.</span><span class="note">&nbsp;</span><span class="price">–</span></div>
+    </div>
+
+    <!-- BODY VACUUM -->
+    <div class="price-block">
+      <div class="price-block-header"><h3>BODY VACUUM</h3></div>
+      <div class="price-row"><span class="duration">30 min.</span><span class="note">&nbsp;</span><span class="price">–</span></div>
+    </div>
+
+    <!-- MASAŽA LICA I GLAVE -->
+    <div class="price-block">
+      <div class="price-block-header"><h3>MASAŽA LICA I GLAVE</h3></div>
+      <div class="price-row"><span class="duration">30 min.</span><span class="note">&nbsp;</span><span class="price">2 200 rsd</span></div>
+    </div>
+
+    <!-- MASAŽA STOPALA -->
+    <div class="price-block">
+      <div class="price-block-header"><h3>MASAŽA STOPALA</h3></div>
+      <div class="price-row"><span class="duration">30 min.</span><span class="note">&nbsp;</span><span class="price">–</span></div>
+    </div>
+
+    <!-- DUO MASAŽA -->
+    <div class="price-block">
+      <div class="price-block-header"><h3>DUO MASAŽA</h3></div>
+      <div class="price-row"><span class="duration">30 min.</span><span class="note">&nbsp;</span><span class="price">5 200 rsd</span></div>
+      <div class="price-row"><span class="duration">45 min.</span><span class="note">&nbsp;</span><span class="price">6 000 rsd</span></div>
+      <div class="price-row"><span class="duration">60 min.</span><span class="note">&nbsp;</span><span class="price">6 800 rsd</span></div>
+      <div class="price-row"><span class="duration">75 min.</span><span class="note">&nbsp;</span><span class="price">7 600 rsd</span></div>
+    </div>
+
+  </div><!-- end price-grid -->
+
+  <!-- SPA TRETMANI subsection within USLUGE -->
+  <h2 class="section-title" style="margin-top: 72px;">SPA TRETMANI</h2>
+  <div class="price-grid">
+    <div class="price-block">
+      <div class="price-block-header"><h3>TRETMANI TELA</h3></div>
+      <div class="price-row"><span class="duration">90 min.</span><span class="note">MILICA</span><span class="price">4 000 rsd</span></div>
+      <div class="price-row"><span class="duration">120 min.</span><span class="note">DRAGICA</span><span class="price">4 400 rsd</span></div>
+      <div class="price-row"><span class="duration">120 min.</span><span class="note">SLAVICA</span><span class="price">4 800 rsd</span></div>
+    </div>
+  </div>
+
+  <!-- PAKETI MASAŽA -->
+  <h2 class="section-title" style="margin-top: 72px;">PAKETI MASAŽA</h2>
+  <div class="price-grid">
+    <div class="price-block" style="grid-column: 1/-1;">
+      <div class="price-block-header"><h3>PAKETI (10 TRETMANA)</h3></div>
+      <div class="price-row"><span class="duration">10 × Limfna drenaža 30 min.</span><span class="price">20 000 rsd</span></div>
+      <div class="price-row"><span class="duration">10 × Limfna drenaža 45 min.</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">10 × Limfna drenaža 50 min.</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">10 × Anticelulit masaža 30 min.</span><span class="price">30 000 rsd</span></div>
+      <div class="price-row"><span class="duration">10 × Anticelulit masaža 45 min.</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">10 × Anticelulit masaža 50 min.</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">10 × Maderoterapija 30 min.</span><span class="price">30 000 rsd</span></div>
+      <div class="price-row"><span class="duration">10 × Maderoterapija 45 min.</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">10 × Maderoterapija 50 min.</span><span class="price">–</span></div>
+      <div class="price-row"><span class="duration">10 × Body Vacuum 60 min.</span><span class="price">–</span></div>
+    </div>
+  </div>
+
+  <div class="price-cta">
+    <a href="tel:+381605430019" class="btn-primary">Zakaži masažu</a>
+    <a href="mailto:stribogmasaze@gmail.com" class="btn-primary">E-mail</a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<!-- ═══════════════════════════════════════════════
+     IMAGE STRIP
+═══════════════════════════════════════════════ -->
+<div class="image-strip full-width-section">
+  <img src="assets/images/massage-strip1.jpg" alt="Massage">
+  <img src="assets/images/massage-table.jpg" alt="Massage table">
+  <img src="assets/images/spa-table.jpg" alt="Spa table">
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     MASAŽA LICA
+═══════════════════════════════════════════════ -->
+<section id="masaza-lica">
+  <div class="facial-content">
+    <h2>MASAŽA LICA</h2>
+    <p>
+      Masaža lica i glave je tretman koji istovremeno deluje na estetski izgled i
+      opšte stanje organizma.
+    </p>
+    <p>
+      Preciznim, kontrolisanim pokretima stimulišu se mišići lica, potkožna cirkulacija
+      i limfni tok, što doprinosi zdravijem izgledu kože i njenoj prirodnoj svežini.
+    </p>
+    <div class="facial-price-table">
+      <div class="table-header">
+        <span>Minuta</span>
+        <span>RSD</span>
+      </div>
+      <div class="table-row">
+        <span>30</span>
+        <span>2 200</span>
+      </div>
+    </div>
+    <a href="tel:+381605430019" class="btn-small" style="margin-top: 24px;">Zakaži masažu</a>
+  </div>
+  <img src="assets/images/facial-massage.png" alt="Masaža lica" class="facial-img">
+</section>
+
+<div class="section-divider"></div>
+
+
+<!-- ═══════════════════════════════════════════════
+     SPA TRETMANI TELA
+═══════════════════════════════════════════════ -->
+<section id="spa">
+  <img src="assets/images/spa-bg.png" alt="" class="spa-bg">
+  <div class="spa-inner">
+    <div class="spa-title-block">
+      <h2>SPA TRETMANI TELA</h2>
+      <p>
+        Spa tretmani tela predstavljaju posebno osmišljen luksuzni trenutak u kojem usporavamo,
+        negujemo kožu i vraćamo telu osećaj lakoće i balansa.
+      </p>
+      <p style="margin-top:16px;">
+        Kroz rituale koji bude sva čula, nežne dodire i dobijanje preparate, telo se oslobađa
+        napetosti, koža se obnavlja, a um ulazi u stanje dubokog mira.
+      </p>
+    </div>
+    <div class="spa-therapists">
+      <div class="therapist-card">
+        <h3>MILICA TRETMAN</h3>
+        <p>90 min. – 4 000 rsd</p>
+        <p style="margin-top:6px;">Spa Day program osmišljen za potpuno opuštanje tela i uma.</p>
+        <a href="tel:+381605430019">ŠTA DOBIJATE? &rsaquo;&rsaquo;&rsaquo;</a>
+      </div>
+      <div class="therapist-card">
+        <h3>DRAGICA TRETMAN</h3>
+        <p>120 min. – 4 400 rsd</p>
+        <p style="margin-top:6px;">Produženi spa program sa kompletnim tretmanom tela.</p>
+        <a href="tel:+381605430019">ŠTA DOBIJATE? &rsaquo;&rsaquo;&rsaquo;</a>
+      </div>
+      <div class="therapist-card">
+        <h3>SLAVICA TRETMAN</h3>
+        <p>120 min. – 4 800 rsd</p>
+        <p style="margin-top:6px;">Premium spa iskustvo sa premium preparatima i tehnikama.</p>
+        <a href="tel:+381605430019">ŠTA DOBIJATE? &rsaquo;&rsaquo;&rsaquo;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<!-- ═══════════════════════════════════════════════
+     POKLON VAUČER
+═══════════════════════════════════════════════ -->
+<section id="vaucer">
+  <div class="voucher-inner">
+    <h2 class="voucher-title">POKLON VAUČER ZA MASAŽU</h2>
+    <p class="voucher-sub">
+      Poklon vaučer je savršen izbor kada želite da nekome poklonite nešto vredno, lično i drugačije.<br>
+      <strong>STRIBOG POKLON VAUČER</strong> znači iskustvo u salonu gde je svaki detalj promišljen.
+    </p>
+    <div class="voucher-cards">
+      <img src="assets/images/voucher-bg1.png" alt="Gift Voucher" class="voucher-card-img">
+      <img src="assets/images/voucher-bg2.png" alt="Poklon vaučer" class="voucher-card-img">
+    </div>
+    <div class="voucher-btns">
+      <a href="tel:+381605430019" class="btn-primary">Poruči vaučer</a>
+      <a href="#usluge" class="btn-primary">Usluge</a>
+    </div>
+    <div class="voucher-how">
+      <h3>KAKO PORUČITI VAUČER?</h3>
+      <ul>
+        <li>Izaberite jednu od naših masaža ili jedan od naših tretmana. Možete se odlučiti i za željeni iznos.</li>
+        <li>Vaučer je moguće lično preuzeti u našem salonu u fizičkom obliku.</li>
+        <li>Takođe, postoji mogućnost da vam vaučer pošaljemo u elektronskom formatu, spreman za dalje prosleđivanje.</li>
+        <li>Vi birate način kupovine, a mi se brinemo da sve protekne jednostavno i profesionalno.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<!-- ═══════════════════════════════════════════════
+     KORPORATIVNE MASAŽE
+═══════════════════════════════════════════════ -->
+<section id="korporativne">
+  <img src="assets/images/person-massage.jpg" alt="Masaža u kompaniji" class="corp-bg">
+  <div class="corp-inner">
+    <h2 class="corp-title">MASAŽA U VAŠOJ KOMPANIJI</h2>
+    <p class="corp-text">
+      Masaža u vašoj kompaniji predstavlja strateški pristup unapređenju zdravlja i dobrobiti zaposlenih.
+    </p>
+    <p class="corp-text">
+      U savremenom poslovnom okruženju, gde su stres, dugotrajno sedenje i visoki zahtevi svakodnevni izazovi,
+      masaža na radnom mestu doprinosi većoj efikasnosti, boljoj koncentraciji i smanjenju napetosti kod zaposlenih.
+    </p>
+    <div class="corp-offer">
+      <h4>KORPORATIVNA PONUDA:</h4>
+      <ul>
+        <li>Masaže u poslovnom prostoru klijenta</li>
+        <li>Fleksibilno trajanje tretmana (od 15 min. do 60 min.)</li>
+        <li>Grupne i individualne opcije</li>
+        <li>Profesionalni terapeuti sa iskustvom</li>
+        <li>Prilagođeno rasporedu i potrebama kompanije</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<!-- ═══════════════════════════════════════════════
+     KO JE STRIBOG / O NAMA
+═══════════════════════════════════════════════ -->
+<section id="o-nama">
+  <div class="about-inner">
+
+    <!-- Ko je Stribog -->
+    <div class="about-stribog">
+      <img src="assets/images/stribog-deity.png" alt="Ko je Stribog" class="about-stribog-img">
+      <div class="about-stribog-text">
+        <h2>Ko je Stribog?</h2>
+        <p>
+          <strong>Stribog</strong> je staroslovensko božanstvo vetra, daha i životne sile. Smatran je čuvarom ravnoteže
+          između tela, uma i prirode – onaj koji pokreće energiju, uklanja zastoje i donosi promenu tamo gde je ona potrebna.
+        </p>
+        <p>
+          U starim verovanjima, vetar nije bio samo prirodna pojava, već nosilac snage, obnove i isceljenja.
+          Stribog je simbol protoka – nevidljive, ali snažne sile koja povezuje čoveka sa sobom i sa svetom oko sebe.
+        </p>
+        <p>
+          U <strong>Salonu za masažu STRIBOG</strong>, ovo ime nosi svesno odabranu simboliku: masaža nije samo dodir,
+          već proces pokretanja energije, oslobađanja napetosti i vraćanja tela u prirodan balans.
+        </p>
+        <p>
+          Svaki tretman osmišljen je kao ritual smirenja i obnove – trenutak u kojem zastajemo, dišemo dublje i
+          dopuštamo telu da se regeneriše. Kao što vetar ne možeš videti, ali možeš osetiti njegov uticaj,
+          tako i pravi dodir ostavlja dubok trag – tih, ali snažan.
+        </p>
+        <p class="highlight">STRIBOG je mesto gde se susreću znanje, iskustvo i intuicija.</p>
+        <p>Mesto gde telo ponovo pronalazi svoj ritam.</p>
+      </div>
+    </div>
+
+    <!-- O NAMA -->
+    <div class="o-nama-section">
+      <h2>O NAMA</h2>
+      <p>
+        STRIBOG je mesto gde se dodir pretvara u terapiju, a vreme usporava. Nastao iz šest godina
+        profesionalnog iskustva u radu sa telom, ovaj salon je posvećen dubokoj relaksaciji,
+        regeneraciji i oslobađanju od napetosti koje savremeni način života ostavlja na telu i umu.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<!-- ═══════════════════════════════════════════════
+     KONTAKT
+═══════════════════════════════════════════════ -->
+<section id="kontakt">
+  <div class="kontakt-inner">
+    <div class="kontakt-left">
+      <p class="kontakt-brand-sub">STRIBOG SALON ZA MASAŽU</p>
+      <h2>KONTAKT</h2>
+
+      <div class="kontakt-info">
+        <div class="kontakt-info-row">Španskih boraca 22, Novi Beograd</div>
+        <div class="kontakt-info-row"><a href="tel:+381605430019">+381 60 543 0019</a></div>
+        <div class="kontakt-info-row"><a href="mailto:stribogmasaze@gmail.com">stribogmasaze@gmail.com</a></div>
+        <div class="kontakt-info-row"><a href="https://www.instagram.com/masha_massagetherapist" target="_blank" rel="noopener">masha_massagetherapist</a></div>
+      </div>
+
+      <div class="kontakt-hours">
+        <div class="kontakt-hours-label">RADNO VREME:</div>
+        <div class="kontakt-hours-row">Ponedeljak – subota: 9:00 – 21:00</div>
+        <div class="kontakt-hours-row">Nedelja: 12:00 – 16:00</div>
+      </div>
+
+      <div style="margin-top: 32px;">
+        <a href="tel:+381605430019" class="btn-small">Pozovite nas</a>
+      </div>
+
+      <div class="social-icons">
+        <a href="mailto:marijamasatadic@gmail.com" title="Email">
+          <img src="assets/images/icon-email.png" alt="Email">
+        </a>
+        <a href="https://www.instagram.com/masha_massagetherapist" target="_blank" rel="noopener" title="Instagram">
+          <img src="assets/images/icon-instagram.png" alt="Instagram">
+        </a>
+        <a href="https://wa.me/381505430019" target="_blank" rel="noopener" title="WhatsApp">
+          <img src="assets/images/icon-whatsapp.png" alt="WhatsApp">
+        </a>
+      </div>
+    </div>
+
+    <img src="assets/images/doorway.jpg" alt="Stribog salon" class="kontakt-photo">
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer>
+  <span>© 2026 Stribog. Sva prava zadržana</span>
+  <span class="sep">|</span>
+  <a href="#privacy">Privacy policy</a>
+</footer>
+
+</body>
+</html>
